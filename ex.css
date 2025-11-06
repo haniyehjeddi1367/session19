@@ -1,0 +1,124 @@
+/* === استایل کلی منو === */
+.nav {
+  width: 100%;
+  height: 70px;
+  margin: 0;
+  padding: 0 50px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  background: linear-gradient(135deg, #b4ec51, #429321);
+  font-family: "Vazirmatn", sans-serif;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  border-radius: 0 0 30px 30px;
+}
+
+/* آیتم‌های اصلی */
+.nav li {
+  position: relative;
+}
+
+/* لینک‌ها */
+.nav li a {
+  position: relative;
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* افکت هاور روی لینک */
+.nav li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0%;
+  height: 3px;
+  background: #fff;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+.nav li a:hover::after {
+  width: 100%;
+}
+
+.nav li a:hover {
+  background-color: rgba(255,255,255,0.25);
+  color: #222;
+}
+
+/* === زیرمنو === */
+.submenu {
+  position: absolute;
+  top: 120%;
+  left: 50%;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  background: rgba(255, 255, 255, 0.95);
+  list-style: none;
+  padding: 12px 0;
+  border-radius: 15px;
+  min-width: 180px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  opacity: 0;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+/* نمایش فانتزی زیرمنو هنگام هاور */
+.nav li:hover .submenu {
+  transform: translateX(-50%) scaleY(1);
+  opacity: 1;
+}
+
+/* آیتم‌های زیرمنو */
+.submenu li {
+  text-align: center;
+}
+
+/* لینک زیرمنو */
+.submenu li a {
+  display: block;
+  color: #333;
+  padding: 10px 15px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+}
+
+/* هاور زیرمنو */
+.submenu li a:hover {
+  background: linear-gradient(135deg, #a8e063, #56ab2f);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* انیمیشن نرم ورود زیرمنو */
+.submenu li {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: slideUp 0.3s forwards;
+}
+.nav li:hover .submenu li:nth-child(1) { animation-delay: 0.05s; }
+.nav li:hover .submenu li:nth-child(2) { animation-delay: 0.1s; }
+.nav li:hover .submenu li:nth-child(3) { animation-delay: 0.15s; }
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
